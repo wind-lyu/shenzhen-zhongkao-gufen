@@ -139,7 +139,7 @@
       .gradebadge{display:inline-block;font-weight:800;color:var(--brand);background:var(--brand-soft);border-radius:6px;padding:0 8px}
       footer{margin-top:26px;font-size:12.5px;color:var(--ink2);border-top:1px solid var(--line);padding-top:12px}
       .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-      /* ---------- wechat guide / boot / sticky first column ---------- */
+      /* ---------- boot / sticky first column ---------- */
       .boot{margin-top:16px;text-align:center;color:var(--ink2)}
       .tblwrap th:first-child,.tblwrap td:first-child{position:sticky;left:0}
       .tblwrap td:first-child{background:var(--panel);box-shadow:1px 0 0 var(--line)}
@@ -148,63 +148,6 @@
         table{min-width:500px;font-size:13px}
         th,td{padding:7px 8px}
         td.wrap,th.wrap{min-width:130px}
-      }
-      /* ---------- 测评报告（固定浅色样式，屏幕与打印一致） ---------- */
-      .report{background:#f4f6fa;color:#16233a;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-      .rpt-head{background:#0d2042;color:#fff;padding:20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-      .rpt-logo img{height:52px;width:auto;display:block;background:#fff;border-radius:6px;padding:3px 6px}
-      .rpt-logo-txt{font-size:23px;font-weight:800;letter-spacing:.02em}
-      .rpt-logo-txt small{font-size:14px;font-weight:600;color:#c9d6ee}
-      .rpt-head h2{margin:0;font-size:25px;letter-spacing:.03em}
-      .rpt-head p{margin:3px 0 0;color:#c9d6ee;font-size:13px}
-      .rpt-card{background:#fff;border:1px solid #dde5ef;border-radius:10px;margin:14px 14px 0;padding:15px 17px}
-      .rpt-card h3{margin:0 0 12px;font-size:16.5px;color:#12233f;border-left:5px solid #f5a623;padding-left:9px}
-      .rpt-card p.body{margin:0;font-size:14.5px}
-      .rpt-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 20px;font-size:14.5px}
-      .rpt-info span{color:#5a6b85;margin-right:10px}
-      .rpt-total{display:flex;gap:14px 26px;align-items:center;flex-wrap:wrap}
-      .rpt-big{font-size:54px;font-weight:800;line-height:1;color:#12233f;font-variant-numeric:tabular-nums}
-      .rpt-big small{font-size:17px;color:#5a6b85;font-weight:700}
-      .rpt-badge{display:inline-block;background:#f5a623;color:#fff;font-weight:800;font-size:21px;border-radius:9px;padding:5px 16px}
-      .rpt-gaps{font-size:14.5px;line-height:1.75}
-      .rpt-note{font-size:12.5px;color:#5a6b85;margin:10px 0 0}
-      .rpt-bar-row{display:grid;grid-template-columns:40px 1fr 50px;gap:10px;align-items:center;margin:8px 0;font-size:14.5px}
-      .rpt-bar{height:12px;background:#e8edf4;border-radius:6px;overflow:hidden}
-      .rpt-bar i{display:block;height:100%;background:#1f5fbf;border-radius:6px}
-      .rpt-bar i.weak{background:#f5a623}
-      .rpt-bar-pct{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
-      .rpt-table{width:100%;min-width:0;border-collapse:collapse;font-size:14px}
-      .rpt-table th,.rpt-table td{padding:7px 9px;border-bottom:1px solid #e3eaf3;text-align:left;white-space:normal;position:static}
-      .rpt-table thead th{background:#0d2042;color:#fff;font-size:13px;white-space:nowrap;border-bottom:0}
-      .rpt-table td.num,.rpt-table th.num{text-align:right;font-variant-numeric:tabular-nums}
-      .rpt-table .good{color:#0e9f6e;font-weight:700}
-      .rpt-cols{display:grid;grid-template-columns:1fr 1fr;gap:6px 26px}
-      @media (max-width:560px){.rpt-cols{grid-template-columns:1fr}}
-      .rpt-cols h4{margin:0 0 5px;font-size:15px}
-      .rpt-cols p{margin:0;font-size:14.5px}
-      .rpt-bandrow{display:flex;gap:10px;align-items:flex-start;margin:9px 0;font-size:14.5px}
-      .rpt-bandrow .pill{flex:0 0 auto;margin-top:1px}
-      .report .pill.chong{background:#fde7e7;color:#b4232a}
-      .report .pill.wen{background:#fdf0d3;color:#9a6200}
-      .report .pill.bao{background:#e2f4e8;color:#0e7a3d}
-      .rpt-tip{margin:6px 0;font-size:14.5px}
-      .rpt-week{display:flex;gap:12px;margin:7px 0;font-size:14.5px}
-      .rpt-week b{flex:0 0 52px;color:#0d3b8f}
-      .rpt-qr{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-      .rpt-qr img{width:112px;height:112px;object-fit:cover;border:1px solid #dde5ef;border-radius:8px;display:block}
-      .rpt-qr-txt{display:inline-block;border:1.5px dashed #9db2d0;border-radius:8px;padding:24px 12px;color:#4a5a75;font-weight:700;font-size:14px;text-align:center}
-      .rpt-qr-t{font-size:16.5px;font-weight:800;color:#12233f}
-      .rpt-qr-s{color:#5a6b85;font-size:14px;margin-top:3px}
-      .rpt-foot{margin:12px 16px 16px;font-size:12.5px;color:#5a6b85}
-      .rpt-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
-      @media print{
-        .topbar,footer,.no-print{display:none!important}
-        .wrap{max-width:none;padding:0}
-        main{padding-top:0}
-        body{background:#fff}
-        .report{border:0;border-radius:0}
-        .rpt-card{break-inside:avoid}
-        *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
       }
     </style>
   </head>
@@ -587,10 +530,6 @@
               '<div class="field"><button class="btn" id="mk-go-s">换算</button></div>' +
             '</div><p class="hint">物化按物理 + 化学合并换算，历道按历史 + 道法合并换算；体育可不填，默认 50 分，换算后基本等于原分。</p>' +
           '</div>' +
-          '<div class="panel"><div class="row">' +
-            '<div class="field grow"><label>学科测评报告</label><p class="hint" style="margin:0">完成一次换算后，点右侧按钮即可按换算结果自动生成测评报告：各科分数与得分率、总评、强弱分析、目标学校冲 / 稳 / 保、30 天提分目标与规划，带先行教育 logo 与公众号二维码，可打印或存为 PDF。</p></div>' +
-            '<div class="field"><button class="btn" id="mk-report-btn">生成测评报告</button></div>' +
-          '</div><p class="hint" id="mk-report-msg" hidden style="color:var(--risk);font-weight:600"></p></div>' +
           '<div id="mk-out"><div class="panel empty">选好考试，输入模考分数后点「换算」，看对应的中考估分和够得着的学校。</div></div>';
         p.querySelector("#mk-exam").addEventListener("change", function(ev){ mkState.exam = parseInt(ev.target.value,10); syncMockExam(); });
         p.querySelector("#mk-mode").addEventListener("click", function(ev){
@@ -600,7 +539,6 @@
         });
         p.querySelector("#mk-go-t").addEventListener("click", runMockTotal);
         p.querySelector("#mk-go-s").addEventListener("click", runMockSub);
-        p.querySelector("#mk-report-btn").addEventListener("click", openReportForm);
         p.querySelector("#mk-total").addEventListener("keydown", function(ev){ if(ev.key==="Enter") runMockTotal(); });
         syncMockExam();
       }
@@ -652,7 +590,7 @@
         var exp = readExp("mk-exp-t");
         var noExp = r1(convScore(total, e.mock["单科等级线和"], e.zk["等级和"]));
         var est = clamp630(r1(noExp + exp));
-        mkState.last = { est: est, noExp: noExp, exp: exp, mode: "total", examName: e.name, refYear: e.refYear, subjectsOK: !!e.subjectsOK, subs: null, rTotal: null };
+        mkState.last = { est: est, noExp: noExp, exp: exp };
         var detail = '<div class="tblwrap" style="margin-bottom:14px"><table><thead><tr><th>项目</th><th class="num">分数</th></tr></thead><tbody>' +
           '<tr><td>模考总分（文化科，不含体育）</td><td class="num">'+fmt1(total)+'</td></tr>' +
           '<tr><td>换算后中考估分（不含实验）</td><td class="num"><b>'+noExp.toFixed(1)+'</b></td></tr>' +
@@ -679,17 +617,16 @@
         if(isNaN(ty) || ty<0 || ty>50){ out.innerHTML = '<div class="panel empty">体育请输入 0–50 之间的分数，或留空按 50 分计。</div>'; return; }
         var exp = readExp("mk-exp-s");
         var rowsDef = [
-          { key:"yw", label:"语文", score: yw.v, mock: e.mock["语文"], zk: e.zk["语文"] },
-          { key:"sx", label:"数学", score: sx.v, mock: e.mock["数学"], zk: e.zk["数学"] },
-          { key:"yy", label:"英语", score: yy.v, mock: e.mock["英语"], zk: e.zk["英语"] },
-          { key:"wh", label:"物化（物理 "+fmt1(wl.v)+" + 化学 "+fmt1(hx.v)+"）", score: r1(wl.v+hx.v), mock: e.mock["物化"], zk: e.zk["物化"] },
-          { key:"ld", label:"历道（历史 "+fmt1(ls.v)+" + 道法 "+fmt1(df.v)+"）", score: r1(ls.v+df.v), mock: e.mock["历道"], zk: zkLidao(e) },
-          { key:"ty", label:"体育", score: ty, mock: e.mock["体育"], zk: null }
+          { label:"语文", score: yw.v, mock: e.mock["语文"], zk: e.zk["语文"] },
+          { label:"数学", score: sx.v, mock: e.mock["数学"], zk: e.zk["数学"] },
+          { label:"英语", score: yy.v, mock: e.mock["英语"], zk: e.zk["英语"] },
+          { label:"物化（物理 "+fmt1(wl.v)+" + 化学 "+fmt1(hx.v)+"）", score: r1(wl.v+hx.v), mock: e.mock["物化"], zk: e.zk["物化"] },
+          { label:"历道（历史 "+fmt1(ls.v)+" + 道法 "+fmt1(df.v)+"）", score: r1(ls.v+df.v), mock: e.mock["历道"], zk: zkLidao(e) },
+          { label:"体育", score: ty, mock: e.mock["体育"], zk: null }
         ];
-        var sum = 0, rows = "", convByKey = {};
+        var sum = 0, rows = "";
         rowsDef.forEach(function(rd){
           var conv = rd.zk ? r1(convScore(rd.score, rd.mock, rd.zk)) : r1(rd.score);
-          convByKey[rd.key] = conv;
           sum += conv;
           var gi = gradeInfo(rd.score, rd.mock);
           var gapTxt = !gi ? "—" : (gi.gap===null ? "已达 A+" : "距 "+gi.nextName+" 还差 "+fmt1(gi.gap)+" 分");
@@ -697,22 +634,7 @@
         });
         var noExp = r1(sum);
         var est = clamp630(r1(noExp + exp));
-        /* 报告用六科（630 分制）：物化合并换算按物理 / 化学得分率拆分，历道合并换算取历史部分 */
-        var wlEq = 100 * wl.v / 70, hxEq = 100 * hx.v / 50, whEq = wlEq + hxEq;
-        var phy = whEq > 0 ? Math.max(0, Math.min(100, r1(convByKey.wh * wlEq / whEq))) : r1(convByKey.wh / 2);
-        var chem = Math.max(0, Math.min(100, r1(convByKey.wh - phy)));
-        var ldSum = ls.v + df.v;
-        var hist = ldSum > 0 ? Math.max(0, Math.min(70, r1(convByKey.ld * ls.v / ldSum))) : 0;
-        var rSubs = [
-          { name:"语文", score: convByKey.yw, full: 120 },
-          { name:"数学", score: convByKey.sx, full: 120 },
-          { name:"英语", score: convByKey.yy, full: 120 },
-          { name:"物理", score: phy, full: 100 },
-          { name:"化学", score: chem, full: 100 },
-          { name:"历史", score: hist, full: 70 }
-        ];
-        var rTotal = r1(rSubs.reduce(function(a, s){ return a + s.score; }, 0));
-        mkState.last = { est: est, noExp: noExp, exp: exp, mode: "sub", examName: e.name, refYear: e.refYear, subjectsOK: true, subs: rSubs, rTotal: rTotal };
+        mkState.last = { est: est, noExp: noExp, exp: exp };
         var detail = '<div class="tblwrap" style="margin-bottom:14px"><table><thead><tr><th>科目</th><th class="num">模考分</th><th>模考等级</th><th class="num">中考估分</th><th>提分空间</th></tr></thead><tbody>' + rows +
           '<tr><td colspan="3">合计（不含实验）</td><td class="num"><b>'+noExp.toFixed(1)+'</b></td><td>实验估分 + '+fmt1(exp)+'</td></tr></tbody></table></div>';
         renderMockResult(detail);
@@ -764,266 +686,6 @@
           var tr = ev.target.closest("tr[data-idx]"); if(!tr) return;
           showTab("schools"); openDetail(parseInt(tr.getAttribute("data-idx"),10));
         });
-      }
-
-      /* ================= 测评报告（由模考换算结果自动生成） ================= */
-      var RPT_LOGO_URL = "https://wind-lyu.github.io/shenzhen-zhongkao-gufen/pilot-logo-dark.jpg";
-      var RPT_QR_URL = "https://wind-lyu.github.io/shenzhen-zhongkao-gufen/wechat-qr.jpg";
-      var RPT_TIPS = {
-        "语文": "每天 1 篇阅读理解精读，作文每周 1 篇限时练。",
-        "数学": "先把错题按题型归类，压轴题每天 1 道，限时 20 分钟。",
-        "英语": "保持每天 15 分钟听力，作文模板每周默写 1 遍。",
-        "物理": "实验题对照课本重做一遍，计算题先写公式再代数。",
-        "化学": "推断题每天 5 道计时练，方程式默写过关。",
-        "历史": "按时间线串联事件，史料题先找关键词再作答。"
-      };
-      var rptInfo = null;
-      function rptGradeOf(t){ return t >= 588 ? "A+" : (t >= 552 ? "A" : (t >= 505 ? "B+" : "B+ 以下")); }
-      function rptTargetOf(t){
-        if(t < 505) return { score: 505, label: "B+ 线" };
-        if(t < 552) return { score: 552, label: "A 线" };
-        if(t < 588) return { score: 588, label: "A+ 线" };
-        return { score: 630, label: "满分" };
-      }
-      /* 冲 / 稳 / 保：按 2026 年 AC 类住宿线分档，与示例报告同一口径 */
-      function rptBand(lo, hi){
-        var out = [];
-        DB.schools.forEach(function(s){
-          var ac = s.ac26 ? s.ac26[0] : null;
-          if(typeof ac === "number" && ac > lo && ac <= hi) out.push({ name: s.name, ac: ac });
-        });
-        out.sort(function(a, b){ return b.ac - a.ac; });
-        return out.slice(0, 3);
-      }
-      function rptRate(s){ return s.full > 0 ? s.score / s.full : 0; }
-      function rptJudge(rate){ return rate >= 0.85 ? "优秀" : (rate >= 0.70 ? "良好" : (rate >= 0.55 ? "中等" : "待提高")); }
-      function rptNote(s){
-        var r = rptRate(s), pc = Math.round(r * 100), head = fmt1(r1(Math.max(0, s.full - s.score)));
-        if(r >= 0.85) return "得分率 " + pc + "%，距满分仅 " + head + " 分，基础扎实，保持手感、稳住难题即可。";
-        if(r >= 0.70) return "得分率 " + pc + "%，基础较稳，失分多在难题与细节，专项突破后还有 " + head + " 分空间。";
-        if(r >= 0.55) return "得分率 " + pc + "%，基础题仍有丢分，先把高频考点和基础题吃透。";
-        return "得分率 " + pc + "%，是当前最需要补的科目，从基础概念和典型例题重新过一遍。";
-      }
-      function rptWeakIdx(subs){
-        var wi = 0;
-        for(var i = 1; i < subs.length; i++){ if(rptRate(subs[i]) < rptRate(subs[wi])) wi = i; }
-        return wi;
-      }
-      /* 提分分解：最弱科占四成，其余按提分空间（满分 − 得分）比例分配，整数分，不超过各科空间 */
-      function rptSplit(subs, gain){
-        var alloc = subs.map(function(){ return 0; });
-        if(gain <= 0) return alloc;
-        var heads = subs.map(function(s){ return Math.max(0, s.full - s.score); });
-        var wi = rptWeakIdx(subs), i;
-        var rest = gain;
-        var w = Math.min(Math.floor(heads[wi]), Math.round(gain * 0.4));
-        alloc[wi] = w; rest -= w;
-        var guard = 0;
-        while(rest > 0 && guard++ < 12){
-          var active = [], hsum = 0;
-          for(i = 0; i < subs.length; i++){
-            var room = heads[i] - alloc[i];
-            if(i !== wi && room >= 1){ active.push(i); hsum += room; }
-          }
-          if(!active.length || hsum <= 0) break;
-          var gave = 0, fracs = [];
-          for(var k = 0; k < active.length; k++){
-            var j = active[k], rm = heads[j] - alloc[j];
-            var raw = rest * rm / hsum, give = Math.min(Math.floor(raw), Math.floor(rm));
-            alloc[j] += give; gave += give; fracs.push({ j: j, f: raw - Math.floor(raw) });
-          }
-          rest -= gave;
-          if(gave === 0){
-            fracs.sort(function(a, b){ return b.f - a.f; });
-            for(var m = 0; m < fracs.length && rest > 0; m++){
-              var jj = fracs[m].j;
-              if(heads[jj] - alloc[jj] >= 1){ alloc[jj]++; rest--; }
-            }
-            break;
-          }
-        }
-        return alloc;
-      }
-      function rptSummary(subs, total){
-        var strong = subs.filter(function(s){ return rptRate(s) >= 0.85; });
-        var weak = subs[rptWeakIdx(subs)];
-        var tgt = rptTargetOf(total), txt = "";
-        if(strong.length) txt += "基础扎实，" + strong.map(function(s){ return s.name; }).join("、") + "是优势科目；";
-        else txt += "各科较为均衡，暂无得分率 85% 以上的优势科目；";
-        txt += weak.name + "是主要短板，也是提分空间最大的科目。";
-        if(total >= 588) txt += "按当前水平，总分已达到 A+ 线（588 分）水平。";
-        else txt += "按当前水平，总分距 " + tgt.label + "（" + tgt.score + " 分）还差 " + Math.round(tgt.score - total) + " 分。";
-        return txt;
-      }
-      function rptPlan(subs){
-        var w3 = "全科套卷模拟 2 次，按中考时间掐表做。", w4 = "复盘错题本，查漏补缺，再测一次看提分效果。";
-        if(!subs) return [["第 1 周", "错题归类 + 基础题限时练，每天 40 分钟。"], ["第 2 周", "薄弱章节专项突破 + 难题每天 1 道，限时完成。"], ["第 3 周", w3], ["第 4 周", w4]];
-        var sorted = subs.slice().sort(function(a, b){ return rptRate(a) - rptRate(b); });
-        return [["第 1 周", sorted[0].name + "错题归类 + 基础题限时练，每天 40 分钟。"],
-                ["第 2 周", sorted[1].name + "专项突破 + " + sorted[0].name + "难题每天 1 道，限时完成。"],
-                ["第 3 周", w3], ["第 4 周", w4]];
-      }
-      function showReportPage(){
-        var secs = main.querySelectorAll("section.page");
-        for(var i = 0; i < secs.length; i++) secs[i].classList.toggle("on", secs[i].id === "page-report");
-        var btns = document.querySelectorAll("nav.tabs button");
-        for(var j = 0; j < btns.length; j++) btns[j].setAttribute("aria-selected", "false");
-        window.scrollTo(0, 0);
-      }
-      function openReportForm(){
-        var msg = document.getElementById("mk-report-msg");
-        if(!mkState.last){
-          if(msg){ msg.hidden = false; msg.textContent = "还没有换算结果：请先在上方选好考试、输入模考分数并点「换算」，再来生成报告。"; msg.scrollIntoView({ block: "center" }); }
-          return;
-        }
-        if(msg) msg.hidden = true;
-        if(!pages.report) mkPage("report");
-        var p = pages.report, last = mkState.last;
-        var sumLine = last.subs
-          ? "本次换算：" + esc(last.examName) + "（对标 " + last.refYear + " 年中考）· 分科换算 · 报告六科总分 <b>" + fmt1(last.rTotal) + "</b> / 630 分"
-          : "本次换算：" + esc(last.examName) + "（对标 " + last.refYear + " 年中考）· 总分换算 · 630 制估分 <b>" + last.est.toFixed(1) + "</b> 分" + (last.subjectsOK ? "" : "（该考试仅支持总分换算）");
-        p.innerHTML =
-          '<div class="panel"><h3 style="margin:0 0 4px;color:var(--brand)">生成学科测评报告</h3>' +
-          '<p class="hint" style="margin:0 0 12px">' + sumLine + '。填写学生信息后，报告按换算结果自动生成，可打印或另存为 PDF。</p>' +
-          '<div class="row">' +
-            '<div class="field"><label for="rp-name">学生姓名</label><input type="text" id="rp-name" placeholder="如：李明" autocomplete="off"></div>' +
-            '<div class="field"><label for="rp-grade">年级</label><select id="rp-grade"><option>七年级</option><option>八年级</option><option>九年级</option></select></div>' +
-            '<div class="field grow"><label for="rp-school">所在学校</label><input type="text" id="rp-school" placeholder="如：深圳市××中学" autocomplete="off"></div>' +
-          '</div>' +
-          '<p class="hint" id="rp-msg" hidden style="color:var(--risk);font-weight:600"></p>' +
-          '<div class="row" style="margin-top:12px"><div class="field"><button class="btn" id="rp-gen">生成报告</button></div>' +
-          '<div class="field"><button class="btn ghost" id="rp-cancel">返回模考换算</button></div></div></div>';
-        if(rptInfo){
-          p.querySelector("#rp-name").value = rptInfo.name;
-          p.querySelector("#rp-grade").value = rptInfo.grade;
-          p.querySelector("#rp-school").value = rptInfo.school;
-        } else {
-          p.querySelector("#rp-grade").value = "九年级";
-        }
-        showReportPage();
-        p.querySelector("#rp-cancel").addEventListener("click", function(){ showTab("mock"); });
-        p.querySelector("#rp-gen").addEventListener("click", function(){
-          var name = p.querySelector("#rp-name").value.trim();
-          var m = p.querySelector("#rp-msg");
-          if(!name){ m.hidden = false; m.textContent = "请先填写学生姓名。"; p.querySelector("#rp-name").focus(); return; }
-          rptInfo = { name: name, grade: p.querySelector("#rp-grade").value, school: p.querySelector("#rp-school").value.trim() };
-          renderReport();
-        });
-      }
-      function renderReport(){
-        var last = mkState.last, p = pages.report;
-        if(!last || !p || !rptInfo) return;
-        var subs = last.subs;
-        var total = subs ? last.rTotal : last.est;
-        var grade = rptGradeOf(total), tgt = rptTargetOf(total);
-        var gain = Math.max(0, Math.round(tgt.score - total));
-        var now = new Date();
-        var dateStr = now.getFullYear() + "-" + ("0" + (now.getMonth() + 1)).slice(-2) + "-" + ("0" + now.getDate()).slice(-2);
-        var h = "";
-        h += '<div class="rpt-actions no-print"><button class="btn" id="rp-print">打印 / 保存为 PDF</button>' +
-             '<button class="btn ghost" id="rp-edit">修改学生信息</button>' +
-             '<button class="btn ghost" id="rp-back">返回模考换算</button>' +
-             '<span class="hint" style="margin:0">点「打印 / 保存为 PDF」后，在打印机选择处选「另存为 PDF」即可保存文件。</span></div>';
-        h += '<div class="report">';
-        h += '<div class="rpt-head"><span class="rpt-logo"><img src="' + RPT_LOGO_URL + '" alt="先行教育 Pilot Education" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'inline-block\';"><span class="rpt-logo-txt" style="display:none">先行教育 <small>Pilot Education</small></span></span>' +
-             '<div><h2>学科测评报告</h2><p>深圳先行教育 · 模考换算测评（' + esc(last.examName) + ' · 对标 ' + last.refYear + ' 年中考）</p></div></div>';
-        h += '<div class="rpt-card"><div class="rpt-info">' +
-             '<div><span>学生姓名</span><b>' + esc(rptInfo.name) + '</b></div>' +
-             '<div><span>年　　级</span><b>' + esc(rptInfo.grade) + '</b></div>' +
-             '<div><span>所在学校</span><b>' + esc(rptInfo.school || "—") + '</b></div>' +
-             '<div><span>测评日期</span><b>' + dateStr + '</b></div>' +
-             '<div><span>测评类型</span><b>' + (subs ? "模考分科换算" : "模考总分换算") + '</b></div>' +
-             '<div><span>系统估分</span><b>630 制 ' + last.est.toFixed(1) + ' 分</b></div>' +
-             '</div></div>';
-        var gaps = "";
-        if(total < 552) gaps += '距 A 线（552 分）还差 <b>' + fmt1(r1(552 - total)) + '</b> 分<br>';
-        else gaps += '已达到 A 线（552 分）<br>';
-        if(total < 588) gaps += '距 A+ 线（588 分）还差 <b>' + fmt1(r1(588 - total)) + '</b> 分';
-        else gaps += '已达到 A+ 线（588 分）';
-        h += '<div class="rpt-card"><h3>' + (subs ? "测评总分（六科合计）" : "测评总分") + '</h3><div class="rpt-total">' +
-             '<div class="rpt-big">' + fmt1(total) + '<small> / 630 分</small></div>' +
-             '<div><span class="rpt-badge">' + grade + '</span><div class="rpt-note" style="margin-top:6px">当前等级</div></div>' +
-             '<div class="rpt-gaps">' + gaps + '</div></div>' +
-             '<p class="rpt-note">' + (subs
-               ? "口径：按 630 分制六科（语文 120、数学 120、英语 120、物理 100、化学 100、历史 70）合计，不含体育、道法与实验分；上方「系统估分」为系统 630 制估分（含体育与实验估分），两者口径不同。"
-               : "口径：总分换算的 630 制估分（含实验估分）。") + '</p></div>';
-        if(subs){
-          var wi = rptWeakIdx(subs);
-          h += '<div class="rpt-card"><h3>各科得分率</h3>' + subs.map(function(s, i){
-            var pc = Math.round(rptRate(s) * 100);
-            return '<div class="rpt-bar-row"><span>' + s.name + '</span><span class="rpt-bar"><i class="' + (i === wi ? "weak" : "") + '" style="width:' + pc + '%"></i></span><span class="rpt-bar-pct">' + pc + '%</span></div>';
-          }).join("") + '</div>';
-          h += '<div class="rpt-card"><h3>总评</h3><p class="body">' + esc(rptSummary(subs, total)) + '</p></div>';
-          var rows = subs.map(function(s){
-            var judge = rptJudge(rptRate(s));
-            return '<tr><td><b>' + s.name + '</b></td><td class="num">' + fmt1(s.score) + '</td><td class="num">' + s.full + '</td><td class="num">' + Math.round(rptRate(s) * 100) + '%</td><td class="' + (judge === "优秀" ? "good" : "") + '">' + judge + '</td><td>' + esc(rptNote(s)) + '</td></tr>';
-          }).join("");
-          h += '<div class="rpt-card"><h3>各科目得分明细</h3><table class="rpt-table"><thead><tr><th>科目</th><th class="num">得分</th><th class="num">满分</th><th class="num">得分率</th><th>评价</th><th>点评</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-               '<p class="rpt-note">注：满分 630 分制六科（语文 120、数学 120、英语 120、物理 100、化学 100、历史 70）；物理、化学由物化合并换算结果按两科得分率拆分，历史由历道合并换算结果按得分率拆分；等级线为 2026 年深圳中考等级线（A+ 588、A 552、B+ 505）。</p></div>';
-          var strong = subs.filter(function(s){ return rptRate(s) >= 0.85; });
-          var weak = subs[wi];
-          var strongTxt = strong.length
-            ? strong.map(function(s){ return s.name; }).join("、") + "得分率都在 85% 以上，基础牢，保持做题手感即可，重点保住优势。"
-            : "暂无得分率 85% 以上的科目；得分率最高的是" + subs.slice().sort(function(a, b){ return rptRate(b) - rptRate(a); })[0].name + "，先把它打造成优势科目。";
-          var weakTxt = rptRate(weak) >= 0.85
-            ? "全科得分率都在 85% 以上，没有明显短板，重点转向难题突破与稳定性。"
-            : weak.name + "：得分率 " + Math.round(rptRate(weak) * 100) + "%，全科最低，是接下来提分的主攻方向。";
-          h += '<div class="rpt-card"><h3>强弱分析</h3><div class="rpt-cols">' +
-               '<div><h4 style="color:#0e9f6e">优势科目</h4><p>' + esc(strongTxt) + '</p></div>' +
-               '<div><h4 style="color:#d97706">薄弱科目</h4><p>' + esc(weakTxt) + '</p></div>' +
-               '</div></div>';
-          h += '<div class="rpt-card"><h3>每科一句话建议</h3>' + subs.map(function(s){
-            return '<p class="rpt-tip">· <b>' + s.name + '</b>：' + esc(RPT_TIPS[s.name]) + '</p>';
-          }).join("") + '</div>';
-        } else {
-          var sumTxt = total >= 588
-            ? "本次模考换算总分 " + fmt1(total) + " 分，已达到 A+ 线（588 分）水平。下方按 2026 年 AC 类住宿线给出目标学校定位与 30 天提分规划。"
-            : "本次模考换算总分 " + fmt1(total) + " 分，对应等级 " + grade + "，距 " + tgt.label + "（" + tgt.score + " 分）还差 " + gain + " 分。下方按 2026 年 AC 类住宿线给出目标学校定位与 30 天提分规划。";
-          h += '<div class="rpt-card"><h3>总评</h3><p class="body">' + esc(sumTxt) + '</p></div>';
-          h += '<div class="rpt-card"><p class="body">' + (last.subjectsOK
-            ? "注：本次使用总分换算，未录入各科分数，本报告仅含总分、目标学校与提分规划；如需各科得分、强弱分析与各科提分目标，请返回模考换算改用「分科换算」后再生成。"
-            : "注：本次模考（" + esc(last.examName) + "）的单科等级线缺失，仅支持总分换算，本报告仅含总分、目标学校与提分规划。") + '</p></div>';
-        }
-        var bands = [
-          { label: "冲一冲", cls: "chong", list: rptBand(total, total + 20) },
-          { label: "稳一稳", cls: "wen", list: rptBand(505, total) },
-          { label: "保一保", cls: "bao", list: rptBand(480, 505) }
-        ];
-        h += '<div class="rpt-card"><h3>目标学校定位（2026 年 AC 类住宿线）</h3>' + bands.map(function(g){
-          var items = g.list.length ? g.list.map(function(x){
-            var gap = r1(x.ac - total);
-            return esc(x.name) + " " + x.ac + " 分" + (gap > 0 ? "（差 " + fmt1(gap) + " 分）" : "");
-          }).join("　　") : "暂无符合的学校";
-          return '<div class="rpt-bandrow"><span class="pill ' + g.cls + '">' + g.label + '</span><span>' + items + '</span></div>';
-        }).join("") +
-        '<p class="rpt-note">定位方法：当前总分 ' + fmt1(total) + ' 分对照 2026 年各校 AC 类住宿线划分：高于当前分 20 分以内为「冲」，B+ 线（505 分）至当前分之间为「稳」，480–505 分为「保」，每档列分数线最高的三所。分数线每年浮动，仅供参考，最终以当年官方公布为准。</p></div>';
-        h += '<div class="rpt-card"><h3>30 天提分目标：' + fmt1(total) + " → " + tgt.score + " 分（" + tgt.label + "）</h3>";
-        if(gain <= 0){
-          h += '<p class="body">当前总分已达满分区间，保持稳定、减少失误即可。</p>';
-        } else if(subs){
-          var alloc = rptSplit(subs, gain);
-          var wi2 = rptWeakIdx(subs);
-          var parts = subs.map(function(s, i){
-            return s.name + " +" + alloc[i] + " 分（" + fmt1(s.score) + " → " + fmt1(r1(s.score + alloc[i])) + "）";
-          }).join("　");
-          h += '<p class="body">总分 +' + gain + ' 分，分解到各科：</p><p class="body" style="margin-top:6px">' + parts + '</p>' +
-               '<p class="rpt-note">主攻' + subs[wi2].name + "，单科提 " + alloc[wi2] + " 分，占目标的 " + Math.round(alloc[wi2] / gain * 100) + "%。</p>";
-        } else {
-          h += '<p class="body">总分目标 +' + gain + " 分：由 " + fmt1(total) + " 分提升至 " + tgt.score + " 分（" + tgt.label + "）。本次为总分换算，未做各科分解；完成分科换算后，报告可给出各科提分目标。</p>";
-        }
-        h += '</div>';
-        h += '<div class="rpt-card"><h3>30 天规划</h3>' + rptPlan(subs).map(function(w){
-          return '<div class="rpt-week"><b>' + w[0] + '</b><span>' + esc(w[1]) + '</span></div>';
-        }).join("") + '</div>';
-        h += '<div class="rpt-card"><div class="rpt-qr"><span><img src="' + RPT_QR_URL + '" alt="公众号二维码" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'inline-block\';"><span class="rpt-qr-txt" style="display:none">扫码关注公众号</span></span>' +
-             '<div><div class="rpt-qr-t">扫码关注公众号</div><div class="rpt-qr-s">领取完整提分规划与下一次测评安排</div><div class="rpt-qr-s">深圳先行教育</div></div></div></div>';
-        h += '<p class="rpt-foot">本报告由深圳中考动态估分系统依据模考换算结果自动生成；等级线为 2026 年深圳中考等级线（A+ 588、A 552、B+ 505），学校定位对照 2026 年 AC 类住宿线。估分仅供参考，不是录取保证。</p>';
-        h += '</div>';
-        p.innerHTML = h;
-        showReportPage();
-        p.querySelector("#rp-print").addEventListener("click", function(){ window.print(); });
-        p.querySelector("#rp-edit").addEventListener("click", openReportForm);
-        p.querySelector("#rp-back").addEventListener("click", function(){ showTab("mock"); });
       }
 
       /* ================= 4. 指标生 ================= */
