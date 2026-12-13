@@ -860,6 +860,7 @@
             '<button data-v="zhixiao" aria-pressed="false">职校专业</button>'+
             '<button data-v="timeline" aria-pressed="false">中考节点时间轴</button>'+
             '<button data-v="tiers" aria-pressed="false">分数梯队对照</button>'+
+            '<button data-v="map" aria-pressed="false">高中分布图</button>'+
           '</div><div id="more-out"></div>';
         p.querySelector("#more-sub").addEventListener("click", function(e){
           var b = e.target.closest("button[data-v]"); if(!b) return;
@@ -874,7 +875,14 @@
         if(moreState.sub==="minban") renderMinban(out);
         else if(moreState.sub==="zhixiao") renderZhixiao(out);
         else if(moreState.sub==="timeline") renderTimeline(out);
+        else if(moreState.sub==="map") renderMap(out);
         else renderTiers(out);
+      }
+      function renderMap(out){
+        out.innerHTML =
+          '<div class="panel"><h3 style="margin:0 0 8px">深圳100所公办高中分布图</h3>'+
+          '<p class="hint" style="margin:0 0 12px">按行政区域分布：龙岗19所、宝安14所、龙华12所、坪山10所、南山9所、光明9所、罗湖8所、福田7所、深汕5所、盐田4所、大鹏3所。图上标有每所学校名称，打开大图后双指捏合可放大查看。</p>'+
+          '<p style="margin:0"><a href="map.html" target="_blank" rel="noopener" style="display:inline-block;background:#12233f;color:#fff;padding:10px 22px;border-radius:8px;text-decoration:none;font-weight:600">查看分布图大图</a></p></div>';
       }
       function renderMinban(out){
         var dists = []; var set={};
