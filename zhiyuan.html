@@ -213,6 +213,25 @@ input[type=range]{width:100%;height:44px;accent-color:var(--amber)}
 .kv .v{font-weight:700;text-align:right}
 textarea.copybox{width:100%;min-height:132px;border:1.5px solid #dbe2ec;border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.8;background:#fbfcfe;resize:vertical}
 
+/* open-day activities */
+.open-list{display:flex;flex-direction:column;gap:10px}
+.open-day{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#f6f8fc;border:1.5px solid transparent;border-radius:16px;padding:12px 14px 12px 12px;min-height:72px}
+.open-day:active{background:#eef2f8}
+.open-day.on{background:#fff7e6;border-color:var(--amber)}
+.od-date{flex:none;width:58px;text-align:center;background:var(--navy);color:#fff;border-radius:13px;padding:8px 2px 7px;line-height:1.25}
+.od-date b{display:block;font-size:16px;color:var(--amber);letter-spacing:.02em}
+.od-date span{font-size:11.5px;color:#c9d5e8}
+.od-main{flex:1;min-width:0}
+.od-main b{display:block;font-size:15.5px;line-height:1.4;color:var(--ink)}
+.od-meta{display:block;font-size:13px;color:var(--muted);line-height:1.65;margin-top:2px}
+.od-pill{flex:none;font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 9px;background:#e3ecfd;color:#1550c8}
+.od-pill.free{background:#e2f4e8;color:#0e7a3d}
+.od-pill.full{background:#fde7e7;color:#b4232a}
+.od-pill.weekend{background:#fdf0d3;color:#9a6200}
+.open-day .od-go{flex:none;color:#c3ccd9;font-size:18px}
+.open-day.on .od-go{color:var(--amber-d)}
+.open-note{font-size:12.5px;color:#9aa3b2;line-height:1.8;margin-top:12px}
+
 
 /* ---------- imported data ---------- */
 .count-line{font-size:13.5px;color:var(--muted);margin:12px 2px 4px}
@@ -685,8 +704,50 @@ table.mini th.num{text-align:right}
 
       <!-- ================= VISIT ================= -->
       <section class="page" id="page-visit">
-        <div class="hero"><span class="tag">探校 · 诊断预约</span><h2>探校预约</h2><p>填好信息生成预约单，复制后发给老师或电话确认即可，不用在线付款。</p></div>
+        <div class="hero"><span class="tag">探校 · 诊断预约</span><h2>探校预约</h2><p>近期高中探校活动在下方，点选任意一条即可带入预约表单；也可直接预约到先行教育布吉校区诊断咨询。填好信息生成预约单，复制后发给老师或电话确认即可。</p></div>
         <div class="block">
+          <h3>近期高中探校活动</h3>
+          <div class="open-list" id="openList">
+            <button class="open-day" data-school="红岭大鹏" data-date="2026-12-30" data-time="14:00–18:00" data-end="2026-12-30T18:00:00+08:00" aria-pressed="false">
+              <span class="od-date"><b>12/30</b><span>周三</span></span>
+              <span class="od-main"><b>红岭大鹏</b><span class="od-meta">2026年12月30日 14:00–18:00</span></span>
+              <span class="od-go">›</span>
+            </button>
+            <button class="open-day" data-school="深圳中学游园会（泥岗校区）" data-date="2027-01-01" data-time="时段以学校官方通知为准" data-end="2027-01-01T23:59:59+08:00" aria-pressed="false">
+              <span class="od-date"><b>1/1</b><span>周五</span></span>
+              <span class="od-main"><b>深圳中学游园会</b><span class="od-meta">2027年1月1日 · 泥岗校区<br>公开汇总称已约满<br>是否还有名额以官方为准</span></span>
+              <span class="od-pill full">需预约</span><span class="od-go">›</span>
+            </button>
+            <button class="open-day" data-school="南科大附中" data-date="2027-01-02" data-time="时段以学校官方通知为准" data-end="2027-01-03T23:59:59+08:00" aria-pressed="false">
+              <span class="od-date"><b>1/2–3</b><span>周六–日</span></span>
+              <span class="od-main"><b>南科大附中</b><span class="od-meta">2027年1月2–3日<br>两天均可，带入后日期可改</span></span>
+              <span class="od-go">›</span>
+            </button>
+            <button class="open-day" data-school="深圳实验高中部" data-date="2027-01-10" data-time="时段以学校官方通知为准" data-end="2027-01-10T23:59:59+08:00" aria-pressed="false">
+              <span class="od-date"><b>1/10</b><span>周日</span></span>
+              <span class="od-main"><b>深圳实验高中部</b><span class="od-meta">2027年1月10日</span></span>
+              <span class="od-pill free">无需预约</span><span class="od-go">›</span>
+            </button>
+            <button class="open-day" data-school="宝安中学" data-next="6" data-time="周六上午/下午或周日上午（场次以官方为准）" aria-pressed="false">
+              <span class="od-date"><b>周末</b><span>常规</span></span>
+              <span class="od-main"><b>宝安中学</b><span class="od-meta">周六上、下午两场<br>周日上午</span></span>
+              <span class="od-pill weekend">周末常规</span><span class="od-go">›</span>
+            </button>
+            <button class="open-day" data-school="北师大南山附高" data-next="6" data-time="周六9:00或14:00" aria-pressed="false">
+              <span class="od-date"><b>周六</b><span>两场</span></span>
+              <span class="od-main"><b>北师大南山附高</b><span class="od-meta">周六 9:00 / 14:00 两场</span></span>
+              <span class="od-pill weekend">周末常规</span><span class="od-go">›</span>
+            </button>
+            <button class="open-day" data-school="华附龙岗" data-next="6" data-time="周末（避开12:00–14:00）" aria-pressed="false">
+              <span class="od-date"><b>周末</b><span>常规</span></span>
+              <span class="od-main"><b>华附龙岗</b><span class="od-meta">周末常规开放<br>避开12:00–14:00</span></span>
+              <span class="od-pill weekend">周末常规</span><span class="od-go">›</span>
+            </button>
+          </div>
+          <p class="empty" id="openEmpty" hidden>近期活动已结束，新的探校活动公布后会在这里更新。</p>
+          <p class="open-note">信息来源：2026年12月30日核查的公开汇总。活动安排可能调整，参加前请以学校官方通知为准；需预约的学校请按学校官方渠道预约。点选活动后，学校与日期会自动带入下方表单。</p>
+        </div>
+        <div class="block" id="visitForm">
           <div class="field"><label>预约类型</label>
             <div class="seg" id="visitType">
               <button class="on" data-v="免费4科诊断">免费4科诊断</button>
@@ -694,6 +755,7 @@ table.mini th.num{text-align:right}
               <button data-v="寒假班选班">寒假班选班</button>
             </div>
           </div>
+          <div class="field"><label for="vSchool">意向学校 / 探校活动</label><input type="text" id="vSchool" placeholder="点上方活动可带入，也可手动填写"></div>
           <div class="field"><label for="vName">家长称呼</label><input type="text" id="vName" placeholder="例如：王妈妈"></div>
           <div class="field"><label for="vGrade">孩子年级</label>
             <select id="vGrade"><option>初一</option><option>初二</option><option selected>初三</option><option>其他</option></select>
@@ -706,6 +768,7 @@ table.mini th.num{text-align:right}
               <button data-v="下午14:30">下午14:30</button>
               <button data-v="晚上19:00">晚上19:00</button>
             </div>
+            <p class="open-note" id="vTimeHint" hidden></p>
           </div>
           <button class="btn btn-amber wide" id="visitBtn">生成预约单</button>
           <div class="result" id="visitResult"></div>
@@ -1374,18 +1437,63 @@ table.mini th.num{text-align:right}
   document.getElementById("vTime").addEventListener("click",function(e){
     var b=e.target.closest("[data-v]"); if(!b) return;
     visitTime=b.getAttribute("data-v");
+    document.getElementById("vTimeHint").hidden=true;
     var btns=this.querySelectorAll("button");
     for(var i=0;i<btns.length;i++) btns[i].classList.toggle("on",btns[i]===b);
   });
+  /* recent high-school open-day activities: hide expired, tap to fill form */
+  (function(){
+    var items=document.querySelectorAll("#openList .open-day");
+    var now=Date.now(), visible=0;
+    for(var i=0;i<items.length;i++){
+      var end=items[i].getAttribute("data-end");
+      if(end&&now>Date.parse(end)){ items[i].hidden=true; }
+      else visible++;
+    }
+    if(!visible) document.getElementById("openEmpty").hidden=false;
+    function pad(n){ return (n<10?"0":"")+n; }
+    function nextWeekday(target){
+      var d=new Date(); d.setHours(0,0,0,0);
+      var diff=(target-d.getDay()+7)%7;
+      d.setDate(d.getDate()+diff);
+      return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+    }
+    document.getElementById("openList").addEventListener("click",function(e){
+      var b=e.target.closest(".open-day"); if(!b) return;
+      for(var i=0;i<items.length;i++){
+        items[i].classList.toggle("on",items[i]===b);
+        items[i].setAttribute("aria-pressed",items[i]===b?"true":"false");
+      }
+      var school=b.getAttribute("data-school");
+      document.getElementById("vSchool").value=school;
+      var date=b.getAttribute("data-date");
+      if(!date&&b.getAttribute("data-next")) date=nextWeekday(parseInt(b.getAttribute("data-next"),10));
+      if(date) document.getElementById("vDate").value=date;
+      visitTime=b.getAttribute("data-time")||visitTime;
+      var hint=document.getElementById("vTimeHint");
+      hint.textContent="已选活动时段："+visitTime+"（也可点上方时段改选）";
+      hint.hidden=false;
+      var chips=document.querySelectorAll("#vTime button");
+      for(var j=0;j<chips.length;j++) chips[j].classList.remove("on");
+      visitType="探校咨询";
+      var typeBtns=document.querySelectorAll("#visitType button");
+      for(var k=0;k<typeBtns.length;k++) typeBtns[k].classList.toggle("on",typeBtns[k].getAttribute("data-v")===visitType);
+      toast("已带入："+school+(date?" · "+date:""));
+      var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.getElementById("visitForm").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
+    });
+  })();
   var bookingText="";
   document.getElementById("visitBtn").addEventListener("click",function(){
     var name=document.getElementById("vName").value.trim()||"家长";
     var grade=document.getElementById("vGrade").value;
     var phone=document.getElementById("vPhone").value.trim();
     var date=document.getElementById("vDate").value;
+    var school=document.getElementById("vSchool").value.trim();
     if(!phone){ toast("请填写联系电话，方便老师确认"); return; }
-    bookingText="【先行教育预约单】\n预约类型："+visitType+"\n家长称呼："+name+"\n孩子年级："+grade+
-      "\n联系电话："+phone+"\n希望到校："+(date||"待定")+" "+visitTime+
+    bookingText="【先行教育预约单】\n预约类型："+visitType+(school?"\n探校活动："+school:"")+"\n家长称呼："+name+"\n孩子年级："+grade+
+      "\n联系电话："+phone+"\n"+(school?"活动日期：":"希望到校：")+(date||"待定")+" "+visitTime+
+      (school?"\n提示：参加前以学校官方通知为准":"")+
       "\n校区地址：龙岗区布吉百鸽路266号先行教育\n咨询电话：17722482242";
     var box=document.getElementById("visitResult");
     box.innerHTML='<div class="rt">预约单已生成</div>'+
