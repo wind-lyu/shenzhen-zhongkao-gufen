@@ -240,6 +240,14 @@ table.mini th.num{text-align:right}
 .band-head .cnt{font-size:12.5px;color:var(--muted);font-weight:600}
 .result .school{border-bottom-color:#efdcb2;padding:10px 2px}
 .result .school:last-child{border-bottom:none}
+.map-banner{display:flex;align-items:center;gap:12px;background:linear-gradient(150deg,var(--navy2),var(--navy));color:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-top:14px}
+.map-banner:active{transform:scale(.99)}
+.map-banner .ic{flex:none;width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#fff}
+.map-banner .ic svg{width:27px;height:27px}
+.map-banner .mb-main{min-width:0}
+.map-banner .mb-main b{display:block;font-size:16.5px;line-height:1.4}
+.map-banner .mb-main span{font-size:13px;color:#c9d5e8;line-height:1.6}
+.map-banner .go{margin-left:auto;flex:none;font-size:22px;color:var(--amber)}
 .src-note{font-size:12.5px;color:#9aa3b2;line-height:1.8;margin-top:12px}
 .src-note a{color:var(--amber-d);font-weight:700}
 .junior-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 2px;border-bottom:1px solid var(--line)}
@@ -398,10 +406,10 @@ table.mini th.num{text-align:right}
                 <span class="ic bg-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11M9.5 21v-5h5v5M12 8.2h.01"/></svg></span>
                 <span class="lb">高中查询</span>
               </button>
-              <button class="entry" data-go="map">
+              <a class="entry map-link" href="https://wind-lyu.github.io/shenzhen-zhongkao-gufen/map.html" target="_blank" rel="noopener" aria-label="打开深圳100所公办高中分布图">
                 <span class="ic bg-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6.5-5.4-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.4" r="2.4"/></svg></span>
                 <span class="lb">地图找校</span>
-              </button>
+              </a>
               <button class="entry" data-go="group">
                 <span class="ic bg-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8c-1.2 0-2.4-.25-3.4-.7L4 20l.8-3.4A8 8 0 1 1 21 12z"/></svg></span>
                 <span class="lb">学校Q群</span>
@@ -611,6 +619,12 @@ table.mini th.num{text-align:right}
       <!-- ================= SCHOOLS ================= -->
       <section class="page" id="page-schools">
         <div class="hero"><span class="tag">100所公办高中 · 2026年数据</span><h2>高中查询</h2><p>深圳100所公办普通高中：2026年AC/D类住宿、走读录取线，点开看招生计划、指标生与自招。</p></div>
+        <a class="map-banner map-link" href="https://wind-lyu.github.io/shenzhen-zhongkao-gufen/map.html" target="_blank" rel="noopener">
+          <span class="ic bg-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6.5-5.4-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.4" r="2.4"/></svg></span>
+          <span class="mb-main"><b>深圳100所公办高中分布图</b><span>在地图上看各校位置，按行政区域分布</span></span>
+          <span class="go">›</span>
+        </a>
+        <button class="btn btn-ghost wide" style="margin-top:10px" data-go="map">按区看名单与2026年录取线</button>
         <div style="margin-top:14px" class="searchbar">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
           <input type="text" id="schoolSearch" placeholder="搜索学校名称 / 全称 / 招生代码">
@@ -633,6 +647,10 @@ table.mini th.num{text-align:right}
       <!-- ================= MAP ================= -->
       <section class="page" id="page-map">
         <div class="hero"><span class="tag">按区找校 · 100所公办高中</span><h2>地图找校</h2><p>先选区，看该区有哪些高中、2026年录取线多少；通勤距离也是志愿梯度里要算的一笔账。</p></div>
+        <div class="block">
+          <a class="btn btn-amber wide map-link" href="https://wind-lyu.github.io/shenzhen-zhongkao-gufen/map.html" target="_blank" rel="noopener">打开深圳100所公办高中分布图</a>
+          <p style="margin-top:10px;text-align:center">地图按行政区域分布，双指捏合可放大查看校名</p>
+        </div>
         <div class="block">
           <div class="chips" id="mapChips"></div>
           <p class="count-line" id="mapCount"></p>
@@ -832,6 +850,9 @@ table.mini th.num{text-align:right}
 <script>
 (function(){
   "use strict";
+  var MAP_HREF=/(^|\.)github\.io$/.test(location.hostname)?"map.html":"https://wind-lyu.github.io/shenzhen-zhongkao-gufen/map.html";
+  var mapLinks=document.querySelectorAll(".map-link");
+  for(var mi=0;mi<mapLinks.length;mi++) mapLinks[mi].setAttribute("href",MAP_HREF);
   var TITLES={home:"深圳中考志愿助手",timeline:"中考时间轴",teachers:"全科名师库",estimate:"中考估分",
     quota:"查指标生",selfrecruit:"自招规划",smart:"智慧志愿",schools:"高中查询",map:"地图找校",
     group:"学校Q群",visit:"探校预约",levels:"等级线",convert:"模考换算",materials:"升学资料包",
@@ -1327,6 +1348,7 @@ table.mini th.num{text-align:right}
     html+='<div class="block"><h3>基本信息</h3>'+
       '<div class="kv"><span class="k">招生代码</span><span class="v">AC '+esc(s.ca)+" · D "+esc(s.cd)+"</span></div>"+
       '<div class="kv"><span class="k">地址</span><span class="v">'+esc(s.ad)+"</span></div>"+
+      '<a class="btn btn-ghost wide" style="margin:12px 0 4px" href="'+MAP_HREF+'" target="_blank" rel="noopener">在高中分布图上看位置</a>'+
       (s.dorm?'<div class="kv"><span class="k">宿舍</span><span class="v">'+esc(s.dorm.join(" · "))+"</span></div>":"")+
       '<div class="kv"><span class="k">美术 / 国际 / 语种</span><span class="v">'+esc(s.art||"无")+" / "+esc(s.intl||"无")+" / "+esc(s.lang||"无")+"</span></div>"+
       (s.hk?'<div class="kv"><span class="k">港澳</span><span class="v">'+esc(s.hk)+"</span></div>":"")+
