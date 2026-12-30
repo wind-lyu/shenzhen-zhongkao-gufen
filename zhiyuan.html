@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
-<title>深圳中考志愿助手</title>
+<title>先行教育•深圳中考志愿助手</title>
 <style>
 :root{
   --navy:#12233f; --navy2:#1b3560; --amber:#f5a623; --amber-d:#d98a06;
@@ -48,10 +48,10 @@ a{color:inherit;text-decoration:none}
 @media(min-width:1024px){.phone{min-height:0}}
 .topbar{
   flex:none;background:linear-gradient(180deg,var(--navy2),var(--navy));color:#fff;
-  padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 14px;
+  padding:calc(env(safe-area-inset-top,0px) + 14px) 108px 14px 16px;
   display:flex;align-items:center;justify-content:center;position:relative;z-index:30;
 }
-.topbar .t{font-size:19px;font-weight:700;letter-spacing:.04em}
+.topbar .t{font-size:clamp(15px,4.6vw,19px);font-weight:700;letter-spacing:.02em;white-space:nowrap}
 .topbar .back{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:44px;height:44px;display:none;align-items:center;justify-content:center;border-radius:50%;color:#fff}
 .topbar .back.show{display:flex}
 .capsule{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:0;
@@ -326,7 +326,7 @@ table.mini th.num{text-align:right}
       <button class="back" id="backBtn" aria-label="返回首页">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
       </button>
-      <div class="t" id="topTitle">深圳中考志愿助手</div>
+      <div class="t" id="topTitle">先行教育•深圳中考志愿助手</div>
       <div class="capsule">
         <button id="capsuleMore" aria-label="关于本助手">···</button>
         <div class="sep"></div>
@@ -941,7 +941,7 @@ table.mini th.num{text-align:right}
   var MAP_HREF=/(^|\.)github\.io$/.test(location.hostname)?"map.html":"https://wind-lyu.github.io/shenzhen-zhongkao-gufen/map.html";
   var mapLinks=document.querySelectorAll(".map-link");
   for(var mi=0;mi<mapLinks.length;mi++) mapLinks[mi].setAttribute("href",MAP_HREF);
-  var TITLES={home:"深圳中考志愿助手",timeline:"中考时间轴",teachers:"全科名师库",estimate:"中考估分",
+  var TITLES={home:"先行教育•深圳中考志愿助手",timeline:"中考时间轴",teachers:"全科名师库",estimate:"中考估分",
     quota:"查指标生",selfrecruit:"自招规划",smart:"智慧志愿",schools:"高中查询",map:"地图找校",
     group:"学校Q群",visit:"探校预约",levels:"等级线",convert:"模考换算",materials:"升学资料包",
     mine:"我的",about:"关于",school:"学校详情"};
