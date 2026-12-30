@@ -60,6 +60,20 @@ a{color:inherit;text-decoration:none}
 .capsule .sep{width:1px;height:20px;background:rgba(255,255,255,.3)}
 .scroll{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:14px 14px 96px;scrollbar-width:none}
 .scroll::-webkit-scrollbar{display:none}
+/* home: two swipeable pages above the tab bar */
+.scroll.home-mode{overflow:hidden;padding:0 0 calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 70px)}
+#page-home.on{display:flex;flex-direction:column;height:100%}
+.home-pager{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.home-pager::-webkit-scrollbar{display:none}
+.home-panel{flex:0 0 100%;width:100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:14px 14px 10px;scrollbar-width:none}
+.home-panel::-webkit-scrollbar{display:none}
+.home-panel .two{margin-top:2px}
+.home-dots{flex:none;display:flex;align-items:center;justify-content:center;gap:4px;height:34px}
+.home-dots button{width:34px;height:30px;display:flex;align-items:center;justify-content:center}
+.home-dots i{width:8px;height:8px;border-radius:50%;background:#c9d2df;display:block;transition:width .25s ease,background .25s ease}
+.home-dots button.on i{background:var(--amber);width:22px;border-radius:99px}
+.home-dots .pg{font-size:12px;font-weight:700;color:var(--muted);margin-left:6px;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){.home-dots i{transition:none}}
 
 /* ---------- home: top cards ---------- */
 .topcards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -322,9 +336,11 @@ table.mini th.num{text-align:right}
       </div>
     </header>
 
-    <main class="scroll" id="scroll">
-      <!-- ================= HOME ================= -->
+    <main class="scroll home-mode" id="scroll">
+      <!-- ================= HOME (two swipeable pages) ================= -->
       <section class="page on" id="page-home">
+       <div class="home-pager" id="homePager">
+        <div class="home-panel" role="group" aria-label="首页第1页：中考倒计时、找名师与课程">
         <div class="topcards">
           <button class="bigcard card-count" data-go="timeline" id="countCard" aria-label="距离2027年深圳中考倒计时，参照2026年6月26日笔试估算，2027年日期尚未公布，查看中考时间轴">
             <span class="small">距离 2027 年深圳中考</span>
@@ -395,7 +411,9 @@ table.mini th.num{text-align:right}
             <button aria-label="第3张横幅"><i></i></button>
           </div>
         </div>
+        </div><!-- /home-panel 1 -->
 
+        <div class="home-panel" role="group" aria-label="首页第2页：中考志愿、高中查询与升学工具">
         <div class="two">
           <div>
             <h3>中考志愿</h3>
@@ -463,6 +481,13 @@ table.mini th.num{text-align:right}
           </div></div>
         </div>
         <p class="foot-note">先行教育 · 龙岗布吉校区<br>学校与分数线数据来源：深圳中考动态估分系统（2026年）<br>2027年中考日期尚未公布，以深圳招考网官方通知为准</p>
+        </div><!-- /home-panel 2 -->
+       </div><!-- /home-pager -->
+       <div class="home-dots" id="homeDots">
+         <button class="on" aria-label="首页第1页：倒计时与课程" aria-current="true"><i></i></button>
+         <button aria-label="首页第2页：志愿、查询与工具"><i></i></button>
+         <span class="pg" id="homePageNum">1 / 2</span>
+       </div>
       </section>
 
       <!-- ================= TIMELINE ================= -->
@@ -922,6 +947,7 @@ table.mini th.num{text-align:right}
     mine:"我的",about:"关于",school:"学校详情"};
   var TAB_OF={home:"home",schools:"schools",map:"schools",school:"schools",group:"group",estimate:"estimate",mine:"mine"};
   var current="home";
+  var homeIdx=0;
   function esc(v){return String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
   var scrollEl=document.getElementById("scroll");
   var toastEl=document.getElementById("toast");
@@ -933,6 +959,7 @@ table.mini th.num{text-align:right}
   }
   function go(id){
     if(!document.getElementById("page-"+id)) id="home";
+    var wasHome=current==="home";
     current=id;
     var pages=document.querySelectorAll(".page");
     for(var i=0;i<pages.length;i++) pages[i].classList.remove("on");
@@ -942,7 +969,31 @@ table.mini th.num{text-align:right}
     var tab=TAB_OF[id]||null;
     var tabs=document.querySelectorAll(".tab");
     for(var j=0;j<tabs.length;j++) tabs[j].classList.toggle("on",tabs[j].getAttribute("data-tab")===tab);
+    scrollEl.classList.toggle("home-mode",id==="home");
     scrollEl.scrollTop=0;
+    /* already on home (首页 tab / capsule): back to home page 1, top */
+    if(id==="home"&&wasHome){
+      var panels=document.querySelectorAll(".home-panel");
+      for(var p=0;p<panels.length;p++) panels[p].scrollTop=0;
+      goHomePage(0,true);
+    }
+  }
+  /* home pager: page 1 倒计时/找名师/课程横幅 · page 2 志愿/查询/工具, swipe or tap dots */
+  function syncHomeDots(){
+    var btns=document.querySelectorAll("#homeDots button");
+    for(var i=0;i<btns.length;i++){
+      btns[i].classList.toggle("on",i===homeIdx);
+      if(i===homeIdx) btns[i].setAttribute("aria-current","true");
+      else btns[i].removeAttribute("aria-current");
+    }
+    document.getElementById("homePageNum").textContent=(homeIdx+1)+" / 2";
+  }
+  function goHomePage(idx,smooth){
+    var pager=document.getElementById("homePager");
+    homeIdx=Math.max(0,Math.min(1,idx));
+    var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    pager.scrollTo({left:homeIdx*pager.clientWidth,behavior:(smooth&&!reduce)?"smooth":"auto"});
+    syncHomeDots();
   }
   document.addEventListener("click",function(e){
     var t=e.target.closest("[data-go]");
@@ -1004,12 +1055,36 @@ table.mini th.num{text-align:right}
   }
   function autoSlide(){
     clearInterval(slideTimer);
-    slideTimer=setInterval(function(){ if(current==="home") showSlide(slideIdx+1); },5200);
+    slideTimer=setInterval(function(){ if(current==="home"&&homeIdx===0) showSlide(slideIdx+1); },5200);
   }
   for(var d=0;d<dots.length;d++)(function(idx){
     dots[idx].addEventListener("click",function(){showSlide(idx);autoSlide();});
   })(d);
   autoSlide();
+
+  /* home pager swipe -> indicator dots */
+  (function(){
+    var pager=document.getElementById("homePager");
+    var btns=document.querySelectorAll("#homeDots button");
+    var ticking=false;
+    pager.addEventListener("scroll",function(){
+      if(ticking) return;
+      ticking=true;
+      requestAnimationFrame(function(){
+        ticking=false;
+        if(!pager.clientWidth) return;
+        var idx=Math.round(pager.scrollLeft/pager.clientWidth);
+        idx=Math.max(0,Math.min(1,idx));
+        if(idx!==homeIdx){ homeIdx=idx; syncHomeDots(); }
+      });
+    },{passive:true});
+    for(var i=0;i<btns.length;i++)(function(idx){
+      btns[i].addEventListener("click",function(){goHomePage(idx,true);});
+    })(i);
+    window.addEventListener("resize",function(){
+      if(current==="home") goHomePage(homeIdx,false);
+    });
+  })();
 
   /* ================= 导入数据：深圳中考动态估分系统（2026年，导入于2026-12-29） =================
      来源 https://wind-lyu.github.io/shenzhen-zhongkao-gufen/
